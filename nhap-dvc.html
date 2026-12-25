@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiện ích nhập hàng loạt lên Cổng Dịch vụ công | Cú Thông Thuế</title>
+<meta name="description" content="Tiện ích Chrome tự điền hàng loạt người phụ thuộc (20-ĐKT), quyết toán 05/QTT-TNCN kèm phụ lục lên Cổng Dịch vụ công từ file Excel. Báo lỗi đúng dòng, chỉ điền giúp, bạn tự ký và nộp. Dùng thử miễn phí 2 ngày.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cuthongthue.com/nhap-dvc">
+<meta property="og:title" content="Tiện ích Nhập DVC – tự điền hàng loạt lên Cổng Dịch vụ công">
+<meta property="og:description" content="Điền Excel → bấm Nhập → 20 người phụ thuộc lên đủ chưa đến 1 phút. Dùng thử miễn phí 2 ngày.">
+<meta property="og:image" content="https://img.youtube.com/vi/at1jSzXyaMk/hqdefault.jpg">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#1f3354;--navy2:#162640;--teal:#2f7d7a;--gold:#f2b632;--red:#c63d34;--green:#2c8a4b;--bg:#fbf8f1;--card:#fff;--ink:#17223a;--mute:#5a6478;--line:#e8e1d0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0 0 .45em;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+p{margin:0 0 1em}
+.w{max-width:1160px;margin:auto;padding:0 20px}
+.lead{font-size:18px;color:var(--mute);max-width:40em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:12px;font-weight:700;text-decoration:none;background:var(--gold);color:#1b2433;border:2px solid var(--gold);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.o{background:transparent;color:inherit;border-color:currentColor}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+section{padding:72px 0}
+header{position:sticky;top:0;z-index:20;background:#1f3354f2;backdrop-filter:blur(8px);color:#fff;border-bottom:1px solid #ffffff1a}
+header .w{display:flex;align-items:center;gap:14px;min-height:66px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:18px}
+.logo img{width:40px;height:40px;border-radius:50%;background:#fff}
+header nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+header nav a{color:#dfe6f2;text-decoration:none}header nav a:hover{color:#fff}
+header .btn{min-height:42px;padding:0 18px;font-size:15px}
+@media(max-width:860px){header nav{display:none}header .btn{margin-left:auto}}
+.hero{background:radial-gradient(1200px 500px at 85% -10%,#2f7d7a55,transparent),linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:56px 0 72px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:center}
+@media(max-width:860px){.hero .w{grid-template-columns:1fr}}
+.tag{display:inline-block;background:#ffffff17;border:1px solid #ffffff30;border-radius:999px;padding:6px 14px;font-size:14px;margin-bottom:18px}
+.hero h1{font-size:clamp(34px,5.2vw,54px);font-weight:800}
+.hero h1 span{color:var(--gold)}
+.hero .lead{color:#d6deeb}
+.trust{display:flex;flex-wrap:wrap;gap:10px 18px;margin:22px 0 0;padding:0;list-style:none;font-size:15px;color:#e6ecf5}
+.trust li::before{content:"✓ ";color:var(--gold);font-weight:800}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.vid{position:relative;width:100%;max-width:340px;margin:auto;aspect-ratio:9/16;border-radius:18px;overflow:hidden;box-shadow:0 30px 70px #0008;background:#000}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:28px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.f b{display:inline-block;background:#c63d3415;color:var(--red);border-radius:8px;padding:2px 10px;font-size:14px;margin-bottom:10px}
+.f h3{font-size:20px}.f p{color:var(--mute);margin:0}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:28px;padding:0;list-style:none}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 22px 22px 74px;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:20px;top:20px;width:38px;height:38px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:800;display:grid;place-items:center}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.err{display:grid;gap:10px;margin-top:20px;max-width:620px}
+.err div{background:#fdecea;border-radius:12px;padding:12px 16px}.err div b{color:var(--red)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.6em 0 0;color:var(--mute)}
+.end{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;text-align:center}
+.end .lead{color:#d6deeb;margin:0 auto 1em}
+footer{padding:28px 0;font-size:14px;color:var(--mute);text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <a class="logo" href="./"><img src="cu.png" alt="">Cú Thông Thuế</a>
+  <nav><a href="#tinh-nang">Tính năng</a><a href="#cach-dung">Cách dùng</a><a href="#an-toan">An toàn</a><a href="#hoi-dap">Hỏi đáp</a><a href="./">Tool tải hóa đơn</a></nav>
+  <a class="btn" href="https://m.me/1480802161787446">Dùng thử miễn phí</a>
+</div></header>
+
+<section class="hero"><div class="w">
+  <div>
+    <span class="tag">Tiện ích Chrome · Cổng Dịch vụ công</span>
+    <h1>Nhập hàng loạt lên <span>Cổng Dịch vụ công</span> từ file Excel</h1>
+    <p class="lead">Điền danh sách vào Excel, mở tờ khai, bấm Nhập. Tiện ích Nhập DVC tự điền từng dòng thay bạn: 20 người phụ thuộc lên đủ chưa đến 1 phút.</p>
+    <ul class="trust"><li>Báo lỗi đúng dòng trước khi nhập</li><li>Không ký, không nộp thay</li><li>Dùng thử miễn phí 2 ngày</li></ul>
+    <div class="cta"><a class="btn" href="https://m.me/1480802161787446">Nhắn tin nhận mã dùng thử</a><a class="btn o" href="#cach-dung">Xem cách dùng</a></div>
+  </div>
+  <div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/at1jSzXyaMk" title="Tiện ích Nhập DVC – Cú Thông Thuế" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+</div></section>
+
+<section id="tinh-nang"><div class="w">
+  <h2>Hỗ trợ những tờ khai nào?</h2>
+  <p class="lead">Dùng cho kế toán, đại lý thuế và người tự làm hồ sơ cá nhân trên Cổng Dịch vụ công.</p>
+  <div class="grid">
+    <div class="f"><b>20-ĐKT</b><h3>Đăng ký người phụ thuộc</h3><p>Họ tên, ngày sinh, số định danh, quan hệ, tháng bắt đầu giảm trừ — điền đủ cho nhiều người một lần.</p></div>
+    <div class="f"><b>05/QTT-TNCN</b><h3>Quyết toán thuế TNCN</h3><p>Điền thông tin chung và các phụ lục 05-1, 05-2, 05-3 từ một file Excel.</p></div>
+    <div class="f"><b>20-ĐKT-TH</b><h3>Đọc thẳng bảng kê của CQT</h3><p>Dùng luôn file bảng kê 20-ĐKT-TH (.xls) tải từ Cổng, không cần chép lại.</p></div>
+    <div class="f"><b>05-ĐKT-TH</b><h3>Kiểm tra lỗi bảng kê</h3><p>Soát bảng kê đăng ký thuế tổng hợp: giới tính, số định danh, MST, ngày sinh, email, dòng trùng.</p></div>
+  </div>
+</div></section>
+
+<section id="cach-dung" class="alt"><div class="w">
+  <h2>3 bước là xong</h2>
+  <ol class="steps">
+    <li><h3>Điền file Excel mẫu</h3>File mẫu có sẵn dòng ví dụ. Hoặc dùng bảng kê 20-ĐKT-TH của cơ quan thuế.</li>
+    <li><h3>Mở tờ khai, bấm tiện ích</h3>Đăng nhập Cổng như bình thường, mở tờ khai, bấm biểu tượng Cú và chọn file.</li>
+    <li><h3>Bấm Nhập, ngồi xem</h3>Tiện ích điền từng dòng. Xong bạn xem lại, rồi tự ký và nộp.</li>
+  </ol>
+  <h3 style="margin-top:40px">Kiểm tra file trước khi nhập</h3>
+  <div class="err">
+    <div><b>Dòng 7:</b> Ngày sinh 31/02 không hợp lệ</div>
+    <div><b>Dòng 9:</b> Số định danh thiếu số</div>
+    <div><b>Dòng 12:</b> Trùng với dòng 3</div>
+  </div>
+</div></section>
+
+<section id="an-toan"><div class="w">
+  <h2>Chỉ điền giúp — bạn vẫn là người nộp</h2>
+  <div class="grid">
+    <div class="f"><h3>Không ký, không nộp</h3><p>Tiện ích không bấm Lưu, Ký số hay Nộp hồ sơ. Bạn kiểm tra tờ khai rồi tự nộp.</p></div>
+    <div class="f"><h3>Không lưu mật khẩu</h3><p>Bạn tự đăng nhập Cổng trên trình duyệt của mình. Tiện ích không đọc hay lưu mật khẩu.</p></div>
+    <div class="f"><h3>Dữ liệu ở trên máy bạn</h3><p>File Excel được đọc ngay trong trình duyệt, không gửi lên máy chủ nào khác.</p></div>
+  </div>
+</div></section>
+
+<section id="hoi-dap" class="alt"><div class="w">
+  <h2>Hỏi đáp</h2>
+  <details open><summary>Giá bao nhiêu?</summary><p>Nhắn tin cho Cú để nhận báo giá. Bạn được dùng thử đủ chức năng miễn phí 2 ngày trước khi mua.</p></details>
+  <details><summary>Cài đặt thế nào?</summary><p>Tiện ích chạy trên Chrome. Cú gửi gói cài kèm hướng dẫn từng bước; sau khi cài, bạn gửi Mã máy để nhận mã kích hoạt.</p></details>
+  <details><summary>Có điền tờ khai tổng hợp của tổ chức (05-ĐKT-TH, 20-ĐKT-TH) lên Cổng không?</summary><p>Hiện tiện ích đọc và kiểm tra lỗi các bảng kê này. Phần tự điền lên Cổng bằng tài khoản tổ chức đang được hoàn thiện.</p></details>
+  <details><summary>Cổng báo không tra được thông tin dân cư?</summary><p>Với tờ 20-ĐKT, Cổng tự tra địa chỉ từ CSDL dân cư khi họ tên, ngày sinh, số định danh khớp. Dòng nào chưa tra được, tiện ích báo lại để bạn kiểm tra.</p></details>
+  <details><summary>Có phải sản phẩm của cơ quan thuế không?</summary><p>Không. Đây là công cụ độc lập của kênh Cú Thông Thuế, hỗ trợ bạn nhập liệu trên tài khoản của chính mình.</p></details>
+</div></section>
+
+<section class="end"><div class="w">
+  <h2>Dùng thử miễn phí 2 ngày</h2>
+  <p class="lead">Nhắn tin cho Cú Thông Thuế để nhận gói cài và mã kích hoạt.</p>
+  <a class="btn" href="https://m.me/1480802161787446">Nhắn tin cho Cú</a>
+</div></section>
+<footer>© 2026 Cú Thông Thuế · Thông tin tham khảo, không phải hướng dẫn chính thức của cơ quan thuế.</footer>
+</body>
+</html>
